@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html>
+
+<body>
+    <h2>JavaScript Classes & Inheritance</h2>
+    <p id="display"></p>
+
+    <script>
+        // Parent class
+        class Car {
+            constructor(brand) {
+                this.carname = brand;
+            }
+            // Static method (called on the class, not the object)
+            static hello() {
+                return "Hello! I am a static method.";
+            }
+            present() {
+                return "I have a " + this.carname;
+            }
+        }
+
+        // Inheritance: Model inherits from Car
+        class Model extends Car {
+            constructor(brand, mod) {
+                super(brand); // Calls the parent constructor
+                this.model = mod;
+            }
+            show() {
+                return this.present() + ", it is a " + this.model;
+            }
+        }
+
+        // Create an object and display properties
+        let myCar = new Model("Ford", "Mustang");
+
+        document.getElementById("display").innerHTML =
+            Car.hello() + "<br><br>" + myCar.show();
+    </script>
+</body>
+
+</html>
